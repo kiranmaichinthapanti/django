@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Franchise Form</title>
+    
+   <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f3f3;
+            padding: 10px;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        form {
+            width: 320px;
+            margin: auto;
+            background: white;
+            padding: 15px;
+            border-radius: 6px;
+            box-shadow: 0px 0px 6px #ccc;
+        }
+
+        label {
+            font-size: 14px;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        input[type="file"] {
+            width: 100%;
+            padding: 6px;
+            margin: 5px 0 10px 0;
+            border: 1px solid #bbb;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        button {
+            width: 100%;
+            padding: 8px;
+            background: #007bff;
+            border: none;
+            color: white;
+            font-size: 14px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Franchise Form</h2>
+
+    <form method="post" enctype="multipart/form-data">
+        <!-- Add CSRF token in Django -->
+        {% csrf_token %}
+
+        <label>Name:</label><br>
+        <input type="text" name="name"><br><br>
+
+        <label>Short Name:</label><br>
+        <input type="text" name="short_name"><br><br>
+
+        <label>Founded Year:</label><br>
+        <input type="number" name="founded_year"><br><br>
+
+        <label>No. of Trophies:</label><br>
+        <input type="number" name="no_of_trophies"><br><br>
+
+        <label>City:</label><br>
+        <input type="text" name="city"><br><br>
+
+        <label>Owner:</label><br>
+        <input type="text" name="owner"><br><br>
+
+        <label>Coach:</label><br>
+        <input type="text" name="coach"><br><br>
+
+        <label>Logo:</label><br>
+        <input type="file" name="logo"><br><br>
+
+        <button type="submit">Register Franchise</button>
+    </form>
+
+</body>
+</html>

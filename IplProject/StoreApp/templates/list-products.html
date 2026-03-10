@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products List</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h2.page-title {
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: 32px;
+            color: #333;
+        }
+
+        /* RIGHT SIDE BUTTON */
+        .add-btn-container {
+            width: 100%;
+            text-align: right;
+            margin-bottom: 20px;
+        }
+
+        .add-btn {
+            padding: 10px 18px;
+            background: #4CAF50;
+            color: white;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 16px;
+            display: inline-block;
+        }
+
+        .add-btn:hover {
+            background: #45a049;
+        }
+
+        /* PRODUCT GRID */
+        .products-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 25px;
+            justify-items: center;
+        }
+
+        .product-card {
+            width: 100%;
+            max-width: 320px;
+            background: white;
+            border-radius: 12px;
+            padding: 15px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transition: 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .product-image-box {
+            width: 100%;
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border-radius: 10px;
+            background: #fff;
+        }
+
+        .product-image-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .product-name {
+            font-size: 20px;
+            margin: 10px 0 5px;
+            color: #333;
+        }
+
+        .product-desc {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 8px;
+        }
+
+        .product-price {
+            font-size: 18px;
+            font-weight: bold;
+            color: #2b7a0b;
+            margin-bottom: 5px;
+        }
+
+        .product-discount {
+            font-size: 16px;
+            color: #c0392b;
+        }
+
+        /* BUTTONS INSIDE CARD */
+        .card-buttons {
+            margin-top: auto;
+            display: flex;
+            gap: 10px;
+        }
+
+        .card-buttons a {
+            padding: 8px 12px;
+            border-radius: 6px;
+            text-decoration: none;
+            color: white;
+            font-size: 14px;
+        }
+
+        .edit-btn {
+            background: #3498db;
+        }
+
+        .delete-btn {
+            background: #e74c3c;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2 class="page-title">Products List</h2>
+
+    <!-- RIGHT SIDE BUTTON -->
+    <div class="add-btn-container">
+        <a href="{% url 'add_product' %}" class="add-btn">Add Product</a>
+        <a href="{% url 'add_review' %}" class="add-btn">Add Review</a> 
+    </div>
+
+    <div class="products-container">
+        {% for product in products %}
+        <div class="product-card">
+
+            <div class="product-image-box">
+                {% if product.image %}
+                    <img src="{{ product.image.url }}" alt="Product Image">
+                {% endif %}
+            </div>
+
+            <h3 class="product-name">{{ product.name }}</h3>
+            <p class="product-desc">{{ product.description }}</p>
+            <p class="product-price">₹ {{ product.price }}</p>
+            <p class="product-discount">Discount: {{ product.discount }}%</p>
+
+            <div class="card-buttons">
+                <a href="{% url 'edit_product' product.pk %}" class="edit-btn">Edit</a>
+                <a href="{% url 'delete_product' product.pk %}" class="delete-btn">Delete</a>
+            </div>
+
+        </div>
+        {% endfor %}
+    </div>
+
+</body>
+</html>

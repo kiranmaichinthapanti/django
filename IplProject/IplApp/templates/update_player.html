@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update player</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            padding: 40px 0;
+            display: flex;
+            justify-content: center;
+        }
+
+        .form-container {
+            background: white;
+            width: 500px;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            font-weight: bold;
+            margin-bottom: 6px;
+            display: block;
+        }
+
+        .form-group input[type="text"],
+        .form-group input[type="number"],
+        .form-group input[type="file"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        .current-logo {
+            margin-top: 10px;
+        }
+
+        .current-logo img {
+            width: 120px;
+            border-radius: 5px;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="form-container">
+    <h2>{{ player.player_name }} - Details</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <div class="form-group">
+            <label>Player Name</label>
+            <input type="text" name="name" value="{{ player.player_name }}">
+        </div>
+
+        <div class="form-group">
+            <label>Player age</label>
+            <input type="text" name="player_age" value="{{ player.player_age }}">
+        </div>
+
+        <div class="form-group">
+            <label>Role</label>
+             <select id="role" name="role" required>
+                <option value="Batsman" {% if player.role == 'Batsman' %}selected{% endif %}>Batsman</option>
+                <option value="Bowler" {% if player.role == 'Bowler' %}selected{% endif %}>Bowler</option>
+                <option value="All-Rounder" {% if player.role == 'All-Rounder' %}selected{% endif %}>All-Rounder</option>
+                <option value="Wicket-Keeper" {% if player.role == 'Wicket-Keeper' %}selected{% endif %}>Wicket-Keeper</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Nationality</label>
+            <input type="text" name="nationality" value="{{ player.nationality }}">
+        </div>
+
+        <div class="form-group">
+            <label>Image (Optional)</label>
+            <input type="file" name="image">
+            {% if player.image %}
+                <img src="{{ player.image.url }}" alt="Player Image">
+            {% endif %}
+        </div>
+
+        <div class="form-group">
+            <label for="franchise">Franchise:</label>
+            <select id="franchise" name="franchise" required>
+                {% for franchise in franchises %}
+                    <option value="{{ franchise.id }}" {% if player.franchise.id == franchise.id %}selected{% endif %}>
+                        {{ franchise.name }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+        <button type="submit">Save</button>
+    </form>
+</div>
+
+</body>
+</html>

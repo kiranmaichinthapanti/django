@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update Stadium</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            padding: 40px 0;
+            display: flex;
+            justify-content: center;
+        }
+
+        .form-container {
+            background: white;
+            width: 500px;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            font-weight: bold;
+            margin-bottom: 6px;
+            display: block;
+        }
+
+        .form-group input[type="text"],
+        .form-group input[type="number"],
+        .form-group input[type="file"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        .current-logo {
+            margin-top: 10px;
+        }
+
+        .current-logo img {
+            width: 120px;
+            border-radius: 5px;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="form-container">
+    <h2>{{ stadium.name }} - Details</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <div class="form-group">
+            <label>Name</label>
+            <input type="text" name="name" value="{{ stadium.name }}">
+        </div>
+
+        <div class="form-group">
+            <label>City</label>
+            <input type="text" name="city" value="{{ stadium.city }}">
+        </div>
+
+        <div class="form-group">
+            <label>Capacity</label>
+            <input type="number" name="capacity" value="{{ stadium.capacity }}">
+        </div>
+       
+
+        <div class="form-group">
+            <label>Home Team</label>
+            <select name="home_team" required>
+                {% for franchise in franchises %}
+                    <option value="{{ franchise.id }}"
+                        {% if stadium.home_team.id == franchise.id %}selected{% endif %}>
+                            {{ franchise.name }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Owner</label>
+            <input type="text" name="owner" value="{{ stadium.owner }}">
+        </div>
+        
+        <button type="submit">Save</button>
+    </form>
+</div>
+
+</body>
+</html>

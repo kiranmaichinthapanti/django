@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update Franchise</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            padding: 40px 0;
+            display: flex;
+            justify-content: center;
+        }
+
+        .form-container {
+            background: white;
+            width: 500px;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            font-weight: bold;
+            margin-bottom: 6px;
+            display: block;
+        }
+
+        .form-group input[type="text"],
+        .form-group input[type="number"],
+        .form-group input[type="file"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        .current-logo {
+            margin-top: 10px;
+        }
+
+        .current-logo img {
+            width: 120px;
+            border-radius: 5px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #007BFF;
+            color: white;
+            border: none;
+            font-size: 17px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0056d2;
+        }
+    </style>
+</head>
+<body>
+
+<div class="form-container">
+    <h2>{{ franchise.name }} - Details</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <div class="form-group">
+            <label>Franchise Name</label>
+            <input type="text" name="name" value="{{ franchise.name }}">
+        </div>
+
+        <div class="form-group">
+            <label>Short Name</label>
+            <input type="text" name="short_name" value="{{ franchise.short_name }}">
+        </div>
+
+        <div class="form-group">
+            <label>Founded Year</label>
+            <input type="number" name="founded_year" value="{{ franchise.founded_year }}">
+        </div>
+
+        <div class="form-group">
+            <label>Number of Trophies</label>
+            <input type="number" name="no_of_trophies" value="{{ franchise.no_of_trophies }}">
+        </div>
+
+        <div class="form-group">
+            <label>Logo (Optional)</label>
+            <input type="file" name="logo">
+            {% if franchise.logo %}
+                <img src="{{ franchise.logo.url }}" alt="Logo">
+            {% endif %}
+        </div>
+
+        <div class="form-group">
+            <label>City</label>
+            <input type="text" name="city" value="{{ franchise.city }}">
+        </div>
+
+        <div class="form-group">
+            <label>Owner</label>
+            <input type="text" name="owner" value="{{ franchise.owner }}">
+        </div>
+
+        <div class="form-group">
+            <label>Coach</label>
+            <input type="text" name="coach" value="{{ franchise.coach }}">
+        </div>
+
+        <button type="submit">Save</button>
+    </form>
+</div>
+
+</body>
+</html>

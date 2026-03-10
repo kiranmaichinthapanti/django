@@ -1,0 +1,97 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Register Product</title>
+
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f4f4f4;
+        padding: 10px;
+      }
+
+      h2 {
+        text-align: center;
+        margin-bottom: 15px;
+        font-size: 20px;
+      }
+
+      form {
+        width: 260px;                 /* reduced width */
+        margin: auto;
+        background: white;
+        padding: 15px;                /* reduced padding */
+        border-radius: 6px;
+        box-shadow: 0 0 5px rgba(0,0,0,0.1);
+      }
+
+      label {
+        font-size: 14px;
+        margin-bottom: 3px;
+        display: block;
+      }
+
+      input, textarea, select {
+        width: 100%;
+        padding: 6px;                /* smaller padding */
+        margin-bottom: 10px;         /* reduced spacing */
+        border: 1px solid #ccc;
+        border-radius: 3px;
+        font-size: 14px;
+      }
+
+      button {
+        width: 100%;
+        padding: 8px;                /* smaller button */
+        background: #007bff;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        font-size: 14px;
+        cursor: pointer;
+      }
+
+      button:hover {
+        background: #0056b3;
+      }
+    </style>
+
+  </head>
+  <body>
+
+    <h2>Register Product</h2>
+
+    <form method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+
+      <label>Product Name</label>
+      <input type="text" name="product_name" required>
+
+      <label>Description</label>
+      <textarea name="description" rows="3" required></textarea>
+
+      <label>Selling Price</label>
+      <input type="number" name="selling_price" required>
+
+      <label>Old Price</label>
+      <input type="number" name="old_price">
+
+      <label>Rating</label>
+      <input type="number" name="rating" min="1" max="5">
+
+      <label>Stock Status</label>
+      <select name="stock_status">
+        <option>In Stock</option>
+        <option>Low Stock</option>
+        <option>Out of Stock</option>
+      </select>
+
+      <label>Image</label>
+      <input type="file" name="product_image">
+
+      <button type="submit">Register Product</button>
+    </form>
+
+  </body>
+</html>

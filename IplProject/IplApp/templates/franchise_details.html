@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ franchise.name }} - Details</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            padding: 20px;
+        }
+
+        .card {
+            width: 380px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        h2 {
+            margin-top: 0;
+            color: #333;
+        }
+
+        .info p {
+            font-size: 15px;
+            margin: 8px 0;
+            color: #444;
+        }
+
+        .info strong {
+            color: #000;
+        }
+
+        .logo-box {
+            margin-top: 15px;
+        }
+
+        img {
+            margin-top: 10px;
+            border-radius: 6px;
+            height: 60px;
+        }
+
+        .no-logo {
+            font-size: 14px;
+            color: #666;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 20px;
+            background: #007bff;
+            padding: 8px 16px;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .back-btn:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h2>{{ franchise.name }} ({{ franchise.short_name }})</h2>
+
+        <div class="info">
+            <p>Founded Year: <strong>{{ franchise.founded_year }}</strong></p>
+            <p>No of Trophies: <strong>{{ franchise.no_of_trophies }}</strong></p>
+            <p>City: <strong>{{ franchise.city }}</strong></p>
+            <p>Owner: <strong>{{ franchise.owner }}</strong></p>
+            <p>Coach: <strong>{{ franchise.coach }}</strong></p>
+        </div>
+
+        <div class="logo-box">
+            {% if franchise.logo %}
+                <img src="{{ franchise.logo.url }}" alt="Logo">
+            {% else %}
+                <p class="no-logo">No Logo Available</p>
+            {% endif %}
+        </div>
+
+        <a href="{% url 'franchise_list' %}" class="back-btn">Franchise List</a>
+    </div>
+r
+</body>
+</html>

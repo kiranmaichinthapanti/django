@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f5f7;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+
+        p {
+            font-size: 16px;
+            margin: 8px 0;
+        }
+
+        strong {
+            color: #000;
+        }
+
+        .product-image {
+            width: 200px;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+            margin: 15px auto;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+        }
+        
+        .back-btn {
+            display: inline-block;
+            margin-top: 20px;
+            background: #007bff;
+            padding: 8px 16px;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .back-btn:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h2>{{ product.product_name }} - Details</h2>
+
+        <p>Description: <strong>{{ product.description }}</strong></p>
+        <p>Selling Price: <strong>₹{{ product.selling_price }}</strong></p>
+        <p>Old Price: <strong>₹{{ product.old_price }}</strong></p>
+        <p>Rating: <strong>{{ product.rating }}</strong></p>
+        <p>Stock Status: <strong>{{ product.stock_status }}</strong></p>
+
+        {% if product.product_image %}
+            <img src="{{ product.product_image.url }}" class="product-image">
+        {% else %}
+            <p>No Image Available</p>
+        {% endif %}
+    </div>
+    <div>
+        <a href="{% url 'product_list' %}" class="back-btn" >Product List</a>
+    </div>
+</body>
+</html>
